@@ -1,5 +1,6 @@
 package com.example.shalatku
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ fun TrackerScreen(
     doneCount: Int,
     onToggle: (String) -> Unit,
     onClear: () -> Unit,
+    onPrayerClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -38,7 +40,10 @@ fun TrackerScreen(
 
         Spacer(Modifier.height(16.dp))
         prayers.forEach { prayer ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { onPrayerClick(prayer.name) }
+            ) {
                 Checkbox(
                     checked = prayer.name in donePrayers,
                     onCheckedChange = { onToggle(prayer.name) }
